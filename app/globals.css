@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 255, 245, 248;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 25, 15, 20;
+    --background-end-rgb: 15, 10, 15;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 350 100% 99%;
+    --foreground: 350 20% 10%;
+    --card: 350 50% 99%;
+    --card-foreground: 350 20% 10%;
+    --popover: 350 50% 99%;
+    --popover-foreground: 350 20% 10%;
+    --primary: 350 89% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 350 30% 96%;
+    --secondary-foreground: 350 20% 20%;
+    --muted: 350 20% 96%;
+    --muted-foreground: 350 10% 40%;
+    --accent: 350 60% 90%;
+    --accent-foreground: 350 80% 30%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 350 20% 90%;
+    --input: 350 20% 95%;
+    --ring: 350 89% 60%;
+    --chart-1: 350 89% 60%;
+    --chart-2: 340 75% 55%;
+    --chart-3: 330 70% 50%;
+    --chart-4: 320 65% 45%;
+    --chart-5: 310 60% 40%;
+    --radius: 0.75rem;
+    
+    /* カップル専用カラー */
+    --couple-primary: 350 89% 60%;
+    --couple-secondary: 340 75% 70%;
+    --couple-accent: 330 100% 95%;
+    --couple-gradient-start: 350 89% 60%;
+    --couple-gradient-end: 340 75% 55%;
+  }
+  .dark {
+    --background: 350 20% 8%;
+    --foreground: 350 10% 98%;
+    --card: 350 20% 10%;
+    --card-foreground: 350 10% 98%;
+    --popover: 350 20% 10%;
+    --popover-foreground: 350 10% 98%;
+    --primary: 350 89% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 350 20% 20%;
+    --secondary-foreground: 350 10% 98%;
+    --muted: 350 15% 25%;
+    --muted-foreground: 350 10% 65%;
+    --accent: 350 50% 30%;
+    --accent-foreground: 350 10% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 350 20% 20%;
+    --input: 350 20% 20%;
+    --ring: 350 89% 60%;
+    --chart-1: 350 89% 60%;
+    --chart-2: 340 75% 55%;
+    --chart-3: 330 70% 50%;
+    --chart-4: 320 65% 45%;
+    --chart-5: 310 60% 40%;
+    
+    /* カップル専用カラー（ダークモード） */
+    --couple-primary: 350 89% 65%;
+    --couple-secondary: 340 75% 75%;
+    --couple-accent: 330 30% 20%;
+    --couple-gradient-start: 350 89% 65%;
+    --couple-gradient-end: 340 75% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* カップル専用のグラデーション背景 */
+  .couple-gradient {
+    @apply bg-gradient-to-br from-pink-50 to-rose-50 dark:from-pink-950/20 dark:to-rose-950/20;
+  }
+  
+  .couple-gradient-text {
+    @apply bg-gradient-to-r from-pink-500 to-rose-500 bg-clip-text text-transparent;
+  }
+  
+  .couple-card {
+    @apply bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-pink-200 dark:border-pink-900/50 shadow-lg shadow-pink-100/50 dark:shadow-pink-900/20;
+  }
+  
+  .couple-button {
+    @apply bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-medium transition-all duration-200 shadow-md hover:shadow-lg;
+  }
+  
+  .couple-input {
+    @apply border-pink-200 dark:border-pink-900/50 focus:border-pink-400 dark:focus:border-pink-700 focus:ring-pink-400/20 dark:focus:ring-pink-700/20;
+  }
+  
+  /* ハートアニメーション */
+  @keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
+  .heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  
+  /* フローティングハート */
+  @keyframes float-heart {
+    0% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+    100% { transform: translateY(0) rotate(-5deg); }
+  }
+  
+  .float-heart {
+    animation: float-heart 3s ease-in-out infinite;
+  }
+}
